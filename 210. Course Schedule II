@@ -1,0 +1,62 @@
+class Solution {
+    public int[] findOrder(int numCourses, int[][] prerequisites) {
+        // ========= KAHN'S ALGO [TOPOLOGICAL SORT] ===============
+
+        // STEP 1 :  Build the adjucency list and the indegree array
+        ArrayList<ArrayList<Integer>> adj = new ArrayList<>();
+        int[] indegree = new int[numCourses];
+
+        // create one empty list to prepare the key stricture of adj list
+        for(int i = 0; i<numCourses; i++) {
+            adj.add(new ArrayList<>());
+        }
+
+        // add elements --> while building the adjucency list add the second element as the source and the first as the destination
+        // also update the destination count in the indegree array
+        for(int[] ele : prerequisites) {
+            int first = ele[0];
+            int second = ele[1];
+            adj.get(second).add(first);
+            indegree[first]++;
+        }
+
+        Queue<Integer> q = new LinkedList<>();
+
+        // STEP 2 -> declare queue and add all nodes into the queue which are having 0 as their indegree in the indegree array
+        for(int i = 0; i<numCourses; i++) {
+            if(indegree[i] == 0) {
+                q.add(i);
+            }                
+        }
+
+        // STEP 3 -> start bfs and track the completed course count and also store the
+        // completed nodes after removing from the queue; 
+
+        int[] n = new int[numCourses];
+        int completed = 0;
+        int i = 0;
+
+        while(!q.isEmpty()) {
+
+            int current =  q.poll();
+            completed++;
+            n[i] = current;
+            i++;
+
+            for(int node : adj.get(current)) {
+
+                indegree[node]--;
+
+                if(indegree[node] == 0) {
+                    q.add(node);
+                }
+            } 
+
+        }
+
+        // STEP 4 -> Compare the completed count against num of courses, if same then
+        // all nodes are viisted if false then may be there is a cycle or no pre requisites are there.
+
+        return completed == numCourses ? n : new int[]{}; 
+    }
+}
