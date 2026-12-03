@@ -1,0 +1,50 @@
+class Solution {
+    public boolean canFinish(int numCourses, int[][] prerequisites) {
+
+        ArrayList<ArrayList<Integer>> adjList = new ArrayList<>();
+
+        int indegree[] = new int[numCourses];
+
+        // 1. Initialize empty lists for V vertices
+        for (int i = 0; i < numCourses; i++) {
+            adjList.add(new ArrayList<>());
+        }
+
+        for (int[] pre : prerequisites) {
+            int first = pre[0]; // 1
+            int second = pre[1]; // 0
+            adjList.get(second).add(first);            
+            indegree[first]++; // store the destination node count fromn the pre requisites
+        }
+
+        for (int i = 0; i < adjList.size(); i++) {
+            System.out.println("Node " + i + " -> " + adjList.get(i));
+        }
+
+        // now add all elements and insert all elements into the queue;
+        Queue<Integer> q = new LinkedList<>();
+        for(int i = 0; i<numCourses; i++) {
+            if(indegree[i] == 0) {
+                q.add(i);
+            }    
+        }
+
+        int completed = 0;
+        while(!q.isEmpty()) {
+            
+            int current = q.poll();
+            completed = completed + 1;
+
+            for(int node : adjList.get(current)) {
+                indegree[node]--;
+                if(indegree[node] == 0) {
+                    q.add(node);                                                        
+                }
+                
+            }
+
+        }
+
+        return completed == numCourses;
+    }
+}
