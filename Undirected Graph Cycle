@@ -1,0 +1,37 @@
+class Solution {
+  public boolean isCycle(ArrayList<ArrayList<Integer>> adj) {
+    // Code here
+    Queue<int[]> q = new LinkedList<>();
+
+    boolean[] vis = new boolean[adj.size()];
+
+    q.add(new int[] {0, -1});
+
+    for (int start = 0; start < adj.size(); start++) {
+      vis[start] = true;
+
+      while (!q.isEmpty()) {
+
+        int[] ele = q.poll(); // (1,0)
+        int current = ele[0];
+        int previous = ele[1];
+
+        for (int i : adj.get(current)) { // 2
+          if (vis[i] == false) {
+            vis[i] = true;
+            q.add(new int[] {i, current});
+          } else if (vis[i] == true &&
+                     i != previous) { // confused about the code loginc is if
+                                      // the node is visited and the parent is
+                                      // not the parent
+            return true;
+          } else {
+            // do nothing, ignore
+          }
+        }
+      }
+    }
+
+    return false;
+  }
+}
