@@ -1,0 +1,19 @@
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        // use two variable, i will track the last unique value and j will search for next unique
+        int i = 0;
+
+        for (int j = 1; j < nums.length; j++) {
+
+            if (nums[i] != nums[j]) { 
+                // increement i if unique element found 
+                i++;
+                // replace the i th value with the unique value from j th position
+                nums[i] = nums[j];
+            }
+        }
+
+        return i+1;
+
+    }
+}
