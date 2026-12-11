@@ -1,0 +1,24 @@
+class Solution {
+    public int removeDuplicates(int[] nums) {
+        if(nums.length < 2) return nums.length;
+        // 1, 1, 1, 2, 2, 3
+        
+        // We will accept first two element because as the array is sorted hence the forst two elemnt will be same only
+        // then two element are 1, 1       
+        // i - 2 = means last two element and the third element means [i = 2 =>  1] is same
+        // 1 == 1 , which is not accepted hence, update the j and check if any element found which is not equal to i-2
+        // bring that element at the place of i so that i and i-2 becomes valid again. 
+
+        int i = 2;
+
+        for(int j = 2; j<nums.length; j++) {
+
+            if(nums[i-2] != nums[j]) {
+                nums[i] = nums[j];
+                i++;
+            }
+        }
+
+        return i;
+    }
+}
