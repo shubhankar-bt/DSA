@@ -1,0 +1,46 @@
+class Solution {
+    // create one record pair helper class
+    record Pair(int dist, int node) {}
+
+    public ArrayList<Integer> dijkstra(ArrayList<ArrayList<ArrayList<Integer>>> adj,
+                                       int src) {
+        // code here
+        // initia;lise the queue, first element of pair is dist and second is node, min - heap data structure.     
+        PriorityQueue<Pair> pq = new PriorityQueue<Pair>((x, y) -> Integer.compare(x.dist, y.dist));
+        ArrayList<Integer> dist = new ArrayList<Integer>();
+
+       // intialise all elements distance with max value.
+        for(int i = 0; i<adj.size(); i++) {
+            dist.add(Integer.MAX_VALUE);
+        }
+
+       // make the src distance to zero
+        dist.set(src, 0);
+
+        // add the source to the queue along with the distance as a pair.
+        pq.add(new Pair(0, src));
+
+        //now start the main algo - same like bfs, only here compare the node distance, if less distance found then update the distance array and also put tge new distance along with the node in the queue.
+
+        while(pq.size() != 0) {
+            int dis = pq.peek().dist;
+            int node = pq.peek().node;
+            pq.remove();
+            
+            if (dis > dist.get(node)) continue;
+            
+            for(int i = 0; i<adj.get(node).size(); i++) { // [1,4] , [2,4]
+                int edgeWeight = adj.get(node).get(i).get(1); // 4 
+                int adjNode = adj.get(node).get(i).get(0);  // 1
+                
+                if(dis + edgeWeight < dist.get(adjNode)) { // 4 < 
+                    dist.set(adjNode, dis + edgeWeight);
+                    pq.add(new Pair(dis + edgeWeight, adjNode));
+                }
+            }
+        }
+        
+        
+        return dist;
+    }
+}
