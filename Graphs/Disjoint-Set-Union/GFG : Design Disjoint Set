@@ -1,0 +1,63 @@
+## Problem :- 
+
+Given n elements numbered from 0 to n-1, initially each element belongs to its own group and is its own representative. You are also given a 2D array queries[][], where each query is of one of the following forms:
+
+[1, x, y]: Merge the group containing element x into the group containing element y. After merging, the representative of the resulting group must be the representative of the group containing y.
+[2, x]: Find the representative of the group containing element x.
+Return the representatives for all queries that ask for a representative, in the order they appear.
+
+Note: The representative of a group is its root, i.e., the element whose parent is itself. Initially, every element is its own representative.
+
+
+
+## Solution : 
+
+class MyDSU {
+    // define your DSU
+     int parent[];
+     int size[];
+
+    public MyDSU(int n) {
+        // code here
+        parent = new int[n];
+        size = new int[n];
+        
+        for(int i = 0; i<n; i++) {
+            parent[i] = i;
+            size[i] = 1;
+        }
+        
+    }
+
+    public int find(int x) {
+        // code here
+        if(parent[x] == x) return x;
+        
+        return parent[x] = find(parent[x]); // path compression
+    }
+
+        
+    public void unionSet(int x, int y) {
+        // code here
+        int pu = find(x);
+        int pv = find(y);
+        
+        if(pu == pv) return;
+        
+        // the below code will work if the problem required union by size but here in this problem they have specifically
+        // mentioned -> [2, x]: Find the representative of the group containing element x.
+        
+        // if(size[pu] <= size[pv]) {
+        //     parent[pv] = pu;            
+        //     size[pu] = size[pu] + size[pv];
+        // } else {
+        //     parent[pu] = pv;            
+        //     size[pv] = size[pv] + size[pu];
+        // }
+        
+        // so simply decleare the pv as the parent of pu. 
+        parent[pu] = pv;
+        
+    }
+};
+
