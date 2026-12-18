@@ -47,7 +47,7 @@ class MyDSU {
         // the below code will work if the problem required union by size but here in this problem they have specifically
         // mentioned -> [2, x]: Find the representative of the group containing element x.
         
-        // if(size[pu] <= size[pv]) {
+        // if(size[pu] >= size[pv]) {
         //     parent[pv] = pu;            
         //     size[pu] = size[pu] + size[pv];
         // } else {
@@ -60,4 +60,3 @@ class MyDSU {
         
     }
 };
-
