@@ -1,0 +1,87 @@
+class Dsu {
+    int[] parent;
+    int size[];
+
+    public Dsu(int x) {
+        parent = new int[x];
+        size = new int[x];
+
+        for (int i = 0; i < x; i++) {
+            parent[i] = i;
+            size[i] = 1;
+        }
+    }
+
+    public int find(int n) {
+
+        if (parent[n] == n)
+            return n;
+
+        return parent[n] = find(parent[n]);
+    }
+
+    public boolean unionSet(int u, int v) {
+
+        int pu = find(u);
+        int pv = find(v);
+
+        if (pu == pv)
+            return false;
+
+        if (size[pu] >= size[pv]) {
+            parent[pv] = pu;
+            size[pu] += size[pv];
+        } else {
+            parent[pu] = pv;
+            size[pv] += size[pu];
+        }
+
+        return true;
+    }
+}
+
+class Solution {
+    public List<List<String>> accountsMerge(List<List<String>> accounts) {
+        Dsu dsu = new Dsu(accounts.size());
+
+        HashMap<String, Integer> emails = new HashMap<>();
+
+        // phase 1
+        for (int i = 0; i < accounts.size(); i++) {
+            for (int j = 1; j < accounts.get(i).size(); j++) {
+                if (emails.containsKey(accounts.get(i).get(j))) {
+                    dsu.unionSet(i, emails.get(accounts.get(i).get(j)));
+                }
+                emails.putIfAbsent(accounts.get(i).get(j), i);
+            }
+        }
+
+        // phase 2
+        Map<Integer, List<String>> merged = new HashMap<>(); // root 1 -> [a,b,c,d]
+
+        // now find the ultimate parent for all the emaails stored in the emails map
+        for (var entry : emails.entrySet()) {
+            String email = entry.getKey();
+            int parent = dsu.find(entry.getValue());
+
+            merged.putIfAbsent(parent, new ArrayList<>());
+            merged.get(parent).add(email);
+        }
+        
+
+        List<List<String>> res = new ArrayList<>();
+        
+         // phase 3
+        for (var entry : merged.entrySet()) {
+            Integer root = entry.getKey();
+            List<String> emailList = entry.getValue();
+            Collections.sort(emailList);
+
+            String name = accounts.get(root).get(0);
+            emailList.add(0, name);
+            res.add(emailList);
+        }
+
+        return res;
+    }
+}
