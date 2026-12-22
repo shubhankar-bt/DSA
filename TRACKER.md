@@ -1,6 +1,8 @@
 # Practice and revision tracker
 
-Baseline: 2026-12-22. 18 original solutions preserved. Other previously practiced items are indexed in pattern READMEs; original code not recovered in this update. Targets are suggestions, not completed work.
+Updated 2026-12-22. 18 original solution files preserved; 12 complete Java solutions recovered from chat; 36 numbered or explicitly named placeholders for missing final code or deferred problems. See each pattern README for direct file links. Existing and recovered code are not independently judged by this update.
+
+## Next practice
 
 | Pattern | Next action |
 |---|---|

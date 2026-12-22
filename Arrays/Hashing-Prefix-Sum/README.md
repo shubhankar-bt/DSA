@@ -22,22 +22,18 @@ for(int x:a){sum+=x; ans+=freq.getOrDefault(sum-k,0); freq.merge(sum,1,Integer::
 ## Common mistakes / interview notes
 For longest consecutive start only at numbers without predecessor. HashMap average O(1).
 
-## Original committed solutions
-No original source committed in this folder yet.
-
-## Practice tracker
+## Problems — open a file to revise or add code
 | Problem | Status |
 |---|---|
-
-| [LC 49](https://leetcode.com/problemset/?search=49) | Previously practiced; original code not recovered |
-| [LC 128](https://leetcode.com/problemset/?search=128) | Previously practiced; original code not recovered |
-| [LC 560](https://leetcode.com/problemset/?search=560) | Previously practiced; original code not recovered |
-| [LC 169](https://leetcode.com/problemset/?search=169) | Previously practiced; original code not recovered |
-| [LC 347](https://leetcode.com/problemset/?search=347) | Previously practiced; original code not recovered |
-| [LC 238](https://leetcode.com/problemset/?search=238) | Target — pending |
-| [LC 525](https://leetcode.com/problemset/?search=525) | Target — pending |
-| [LC 974](https://leetcode.com/problemset/?search=974) | Target — pending |
-| [LC 41](https://leetcode.com/problemset/?search=41) | Target — pending |
-| [LC 697](https://leetcode.com/problemset/?search=697) | Target — pending |
+| [49. Group Anagrams](49.%20Group%20Anagrams.java) | Practiced — code pending |
+| [128. Longest Consecutive Sequence](128.%20Longest%20Consecutive%20Sequence.java) | Practiced — code pending |
+| [560. Subarray Sum Equals K](560.%20Subarray%20Sum%20Equals%20K.java) | Practiced — code pending |
+| [169. Majority Element](169.%20Majority%20Element.java) | Practiced — code pending |
+| [347. Top K Frequent Elements](347.%20Top%20K%20Frequent%20Elements.java) | Practiced — code pending |
+| [238. Product of Array Except Self](https://leetcode.com/problemset/?search=238) | Target — pending |
+| [525. Contiguous Array](https://leetcode.com/problemset/?search=525) | Target — pending |
+| [974. Subarray Sums Divisible by K](https://leetcode.com/problemset/?search=974) | Target — pending |
+| [41. First Missing Positive](https://leetcode.com/problemset/?search=41) | Target — pending |
+| [697. Degree of an Array](https://leetcode.com/problemset/?search=697) | Target — pending |
 
 Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.

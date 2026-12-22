@@ -23,22 +23,18 @@ while (lo < hi) {
 ## Common mistakes / interview notes
 Use long for accumulated hours; distinguish exact search from first feasible.
 
-## Original committed solutions
-No original source committed in this folder yet.
-
-## Practice tracker
+## Problems — open a file to revise or add code
 | Problem | Status |
 |---|---|
-
-| [LC 33](https://leetcode.com/problemset/?search=33) | Previously practiced; original code not recovered |
-| [LC 153](https://leetcode.com/problemset/?search=153) | Previously practiced; original code not recovered |
-| [LC 34](https://leetcode.com/problemset/?search=34) | Previously practiced; original code not recovered |
-| [LC 875](https://leetcode.com/problemset/?search=875) | Previously practiced; original code not recovered |
-| [LC 704](https://leetcode.com/problemset/?search=704) | Previously practiced; original code not recovered |
-| [LC 74](https://leetcode.com/problemset/?search=74) | Previously practiced; original code not recovered |
-| [LC 162](https://leetcode.com/problemset/?search=162) | Target — pending |
-| [LC 540](https://leetcode.com/problemset/?search=540) | Target — pending |
-| [LC 1011](https://leetcode.com/problemset/?search=1011) | Target — pending |
-| [LC 4](https://leetcode.com/problemset/?search=4) | Target — pending |
+| [33. Search in Rotated Sorted Array](33.%20Search%20in%20Rotated%20Sorted%20Array.java) | Practiced — code pending |
+| [153. Find Minimum in Rotated Sorted Array](153.%20Find%20Minimum%20in%20Rotated%20Sorted%20Array.java) | Recovered code |
+| [34. Find First and Last Position of Element in Sorted Array](34.%20Find%20First%20and%20Last%20Position%20of%20Element%20in%20Sorted%20Array.java) | Recovered code |
+| [875. Koko Eating Bananas](875.%20Koko%20Eating%20Bananas.java) | Practiced — code pending |
+| [704. Binary Search](704.%20Binary%20Search.java) | Practiced — code pending |
+| [74. Search a 2D Matrix](74.%20Search%20a%202D%20Matrix.java) | Practiced — code pending |
+| [162. Find Peak Element](https://leetcode.com/problemset/?search=162) | Target — pending |
+| [540. Single Element in a Sorted Array](https://leetcode.com/problemset/?search=540) | Target — pending |
+| [1011. Capacity To Ship Packages Within D Days](https://leetcode.com/problemset/?search=1011) | Target — pending |
+| [4. Median of Two Sorted Arrays](https://leetcode.com/problemset/?search=4) | Target — pending |
 
 Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.

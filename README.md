@@ -1,6 +1,6 @@
 # Shubhankar's DSA Mastery Handbook
 
-Java-first interview preparation. Original submissions are preserved byte-for-byte; reference templates are explicitly labeled. This is a living study guide, not a claim that every topic is mastered.
+Java-first interview preparation. Existing repository submissions are preserved byte-for-byte. Earlier solutions recovered from chat are labeled in their files; formatting and imports may be normalized. This is a living study guide, not a claim that every topic is mastered.
 
 ## Pattern index
 - [Two pointers](Arrays/Two-Pointers/README.md)
@@ -34,7 +34,12 @@ Java-first interview preparation. Original submissions are preserved byte-for-by
 - [Practice tracker](TRACKER.md)
 
 ## Status meanings
-Original committed = existing source preserved; previously practiced = conversation history indicates coverage, not independently verified acceptance; target = planned, not solved. No generated reference is represented as your submission.
+- **Original committed** — your existing repository code.
+- **Recovered code** — complete Java code you previously shared in chat (12 recovered files; not newly judged on LeetCode).
+- **Practiced / discussed — code pending** — numbered Java file with a TODO, ready for you to paste your own solution. A TODO is not a completed solution.
+- **Target — pending** — problem to practice later, listed in its pattern guide.
+
+How to use: open a pattern, read the recall rule, choose a numbered problem and try coding before opening the saved solution. No extra navigation system needed.
 
 ## Current focus
 Finish DSU rank, MST (Kruskal then Prim), revise graph patterns, then arrays/stack/trees mixed recall and remaining topics. Java Streams in parallel.

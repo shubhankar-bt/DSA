@@ -20,15 +20,11 @@ for(int i=1;i<a.length;i++){cur=Math.max(a[i],cur+a[i]);best=Math.max(best,cur);
 ## Common mistakes / interview notes
 Interview revision priority: all-negative case.
 
-## Original committed solutions
-No original source committed in this folder yet.
-
-## Practice tracker
+## Problems — open a file to revise or add code
 | Problem | Status |
 |---|---|
-
-| [LC 53](https://leetcode.com/problemset/?search=53) | Previously practiced; original code not recovered |
-| [LC 152](https://leetcode.com/problemset/?search=152) | Target — pending |
-| [LC 918](https://leetcode.com/problemset/?search=918) | Target — pending |
+| [53. Maximum Subarray](53.%20Maximum%20Subarray.java) | Practiced — code pending |
+| [152. Maximum Product Subarray](https://leetcode.com/problemset/?search=152) | Target — pending |
+| [918. Maximum Sum Circular Subarray](https://leetcode.com/problemset/?search=918) | Target — pending |
 
 Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.

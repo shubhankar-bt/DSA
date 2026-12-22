@@ -21,17 +21,13 @@ while(!q.isEmpty()){int n=q.size();for(int i=0;i<n;i++){TreeNode x=q.poll();if(x
 ## Common mistakes / interview notes
 Do not use changing queue size as loop bound.
 
-## Original committed solutions
-No original source committed in this folder yet.
-
-## Practice tracker
+## Problems — open a file to revise or add code
 | Problem | Status |
 |---|---|
-
-| [LC 102](https://leetcode.com/problemset/?search=102) | Previously practiced; original code not recovered |
-| [LC 199](https://leetcode.com/problemset/?search=199) | Previously practiced; original code not recovered |
-| [LC 103](https://leetcode.com/problemset/?search=103) | Target — pending |
-| [LC 637](https://leetcode.com/problemset/?search=637) | Target — pending |
-| [LC 116](https://leetcode.com/problemset/?search=116) | Target — pending |
+| [102. Binary Tree Level Order Traversal](102.%20Binary%20Tree%20Level%20Order%20Traversal.java) | Practiced — code pending |
+| [199. Binary Tree Right Side View](199.%20Binary%20Tree%20Right%20Side%20View.java) | Practiced — code pending |
+| [103. Binary Tree Zigzag Level Order Traversal](https://leetcode.com/problemset/?search=103) | Target — pending |
+| [637. Average of Levels in Binary Tree](https://leetcode.com/problemset/?search=637) | Target — pending |
+| [116. Populating Next Right Pointers in Each Node](https://leetcode.com/problemset/?search=116) | Target — pending |
 
 Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.

@@ -29,20 +29,20 @@ For LC80 first two elements are allowed, not necessarily equal. LC88 write backw
 - [80. Remove Duplicates from Sorted Array II](In-Place-Modification/80.%20Remove%20Duplicates%20from%20Sorted%20Array%20II)
 - [88. Merge Sorted Array](In-Place-Modification/88.%20Merge%20Sorted%20Array)
 
-## Practice tracker
+## Problems — open a file to revise or add code
 | Problem | Status |
 |---|---|
-| [LC 26](https://leetcode.com/problemset/?search=26) | Original committed |
-| [LC 27](https://leetcode.com/problemset/?search=27) | Original committed |
-| [LC 283](https://leetcode.com/problemset/?search=283) | Original committed |
-| [LC 80](https://leetcode.com/problemset/?search=80) | Original committed |
-| [LC 88](https://leetcode.com/problemset/?search=88) | Original committed |
-| [LC 1](https://leetcode.com/problemset/?search=1) | Previously practiced; original code not recovered |
-| [LC 15](https://leetcode.com/problemset/?search=15) | Previously practiced; original code not recovered |
-| [LC 11](https://leetcode.com/problemset/?search=11) | Previously practiced; original code not recovered |
-| [LC 75](https://leetcode.com/problemset/?search=75) | Target — pending |
-| [LC 189](https://leetcode.com/problemset/?search=189) | Target — pending |
-| [LC 167](https://leetcode.com/problemset/?search=167) | Target — pending |
-| [LC 42](https://leetcode.com/problemset/?search=42) | Target — pending |
+| [26. Remove Duplicates from Sorted Array](In-Place-Modification/26.%20Remove%20Duplicates%20from%20Sorted%20Array) | Original committed |
+| [27. Remove Element](In-Place-Modification/27.%20Remove%20Element) | Original committed |
+| [283. Move Zeroes](In-Place-Modification/283.%20Move%20Zeroes) | Original committed |
+| [80. Remove Duplicates from Sorted Array II](In-Place-Modification/80.%20Remove%20Duplicates%20from%20Sorted%20Array%20II) | Original committed |
+| [88. Merge Sorted Array](In-Place-Modification/88.%20Merge%20Sorted%20Array) | Original committed |
+| [1. Two Sum](1.%20Two%20Sum.java) | Practiced — code pending |
+| [15. 3Sum](15.%203Sum.java) | Practiced — code pending |
+| [11. Container With Most Water](11.%20Container%20With%20Most%20Water.java) | Practiced — code pending |
+| [75. Sort Colors](https://leetcode.com/problemset/?search=75) | Target — pending |
+| [189. Rotate Array](In-Place-Modification/189.%20Rotate%20Array.java) | Discussed — code pending |
+| [167. Two Sum II - Input Array Is Sorted](https://leetcode.com/problemset/?search=167) | Target — pending |
+| [42. Trapping Rain Water](https://leetcode.com/problemset/?search=42) | Target — pending |
 
 Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.

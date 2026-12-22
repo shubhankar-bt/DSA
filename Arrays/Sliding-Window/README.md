@@ -23,21 +23,17 @@ for (int r=0,l=0; r<a.length; r++) {
 ## Common mistakes / interview notes
 Minimum window records while valid; negative sums can invalidate ordinary sum-window logic.
 
-## Original committed solutions
-No original source committed in this folder yet.
-
-## Practice tracker
+## Problems — open a file to revise or add code
 | Problem | Status |
 |---|---|
-
-| [LC 643](https://leetcode.com/problemset/?search=643) | Previously practiced; original code not recovered |
-| [LC 3](https://leetcode.com/problemset/?search=3) | Previously practiced; original code not recovered |
-| [LC 424](https://leetcode.com/problemset/?search=424) | Previously practiced; original code not recovered |
-| [LC 567](https://leetcode.com/problemset/?search=567) | Previously practiced; original code not recovered |
-| [LC 76](https://leetcode.com/problemset/?search=76) | Previously practiced; original code not recovered |
-| [LC 209](https://leetcode.com/problemset/?search=209) | Target — pending |
-| [LC 1004](https://leetcode.com/problemset/?search=1004) | Target — pending |
-| [LC 438](https://leetcode.com/problemset/?search=438) | Target — pending |
-| [LC 239](https://leetcode.com/problemset/?search=239) | Target — pending |
+| [643. Maximum Average Subarray I](643.%20Maximum%20Average%20Subarray%20I.java) | Practiced — code pending |
+| [3. Longest Substring Without Repeating Characters](3.%20Longest%20Substring%20Without%20Repeating%20Characters.java) | Practiced — code pending |
+| [424. Longest Repeating Character Replacement](424.%20Longest%20Repeating%20Character%20Replacement.java) | Practiced — code pending |
+| [567. Permutation in String](567.%20Permutation%20in%20String.java) | Recovered code |
+| [76. Minimum Window Substring](76.%20Minimum%20Window%20Substring.java) | Discussed — code pending |
+| [209. Minimum Size Subarray Sum](https://leetcode.com/problemset/?search=209) | Target — pending |
+| [1004. Max Consecutive Ones III](https://leetcode.com/problemset/?search=1004) | Target — pending |
+| [438. Find All Anagrams in a String](https://leetcode.com/problemset/?search=438) | Target — pending |
+| [239. Sliding Window Maximum](https://leetcode.com/problemset/?search=239) | Target — pending |
 
 Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.

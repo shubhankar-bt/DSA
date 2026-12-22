@@ -19,19 +19,16 @@ void dfs(int u,List<List<Integer>> adj,boolean[] vis){vis[u]=true;for(int v:adj.
 ## Common mistakes / interview notes
 Adjacency matrix traversal O(V²); list O(V+E).
 
-## Original committed solutions
-No original source committed in this folder yet.
-
-## Practice tracker
+## Problems — open a file to revise or add code
 | Problem | Status |
 |---|---|
-
-| [LC 200](https://leetcode.com/problemset/?search=200) | Previously practiced; original code not recovered |
-| [LC 547](https://leetcode.com/problemset/?search=547) | Previously practiced; original code not recovered |
-| [LC 733](https://leetcode.com/problemset/?search=733) | Target — pending |
-| [LC 695](https://leetcode.com/problemset/?search=695) | Target — pending |
-| [LC 130](https://leetcode.com/problemset/?search=130) | Target — pending |
-| [LC 417](https://leetcode.com/problemset/?search=417) | Target — pending |
-| [LC 133](https://leetcode.com/problemset/?search=133) | Target — pending |
+| [200. Number of Islands](200.%20Number%20of%20Islands.java) | Recovered code |
+| [547. Number of Provinces](547.%20Number%20of%20Provinces.java) | Recovered code |
+| [733. Flood Fill](https://leetcode.com/problemset/?search=733) | Target — pending |
+| [695. Max Area of Island](https://leetcode.com/problemset/?search=695) | Target — pending |
+| [130. Surrounded Regions](https://leetcode.com/problemset/?search=130) | Target — pending |
+| [417. Pacific Atlantic Water Flow](https://leetcode.com/problemset/?search=417) | Target — pending |
+| [133. Clone Graph](https://leetcode.com/problemset/?search=133) | Target — pending |
+| [GFG. DFS of Graph](GFG.%20DFS%20of%20Graph.java) | Recovered code |
 
 Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.

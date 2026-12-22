@@ -23,19 +23,15 @@ for(int i=0;i<a.length;i++){
 ## Common mistakes / interview notes
 Each index pushed/popped at most once; O(n).
 
-## Original committed solutions
-No original source committed in this folder yet.
-
-## Practice tracker
+## Problems — open a file to revise or add code
 | Problem | Status |
 |---|---|
-
-| [LC 20](https://leetcode.com/problemset/?search=20) | Previously practiced; original code not recovered |
-| [LC 402](https://leetcode.com/problemset/?search=402) | Previously practiced; original code not recovered |
-| [LC 739](https://leetcode.com/problemset/?search=739) | Target — pending |
-| [LC 496](https://leetcode.com/problemset/?search=496) | Target — pending |
-| [LC 503](https://leetcode.com/problemset/?search=503) | Target — pending |
-| [LC 84](https://leetcode.com/problemset/?search=84) | Target — pending |
-| [LC 155](https://leetcode.com/problemset/?search=155) | Target — pending |
+| [20. Valid Parentheses](20.%20Valid%20Parentheses.java) | Practiced — code pending |
+| [402. Remove K Digits](402.%20Remove%20K%20Digits.java) | Practiced — code pending |
+| [739. Daily Temperatures](https://leetcode.com/problemset/?search=739) | Target — pending |
+| [496. Next Greater Element I](https://leetcode.com/problemset/?search=496) | Target — pending |
+| [503. Next Greater Element II](https://leetcode.com/problemset/?search=503) | Target — pending |
+| [84. Largest Rectangle in Histogram](https://leetcode.com/problemset/?search=84) | Target — pending |
+| [155. Min Stack](https://leetcode.com/problemset/?search=155) | Target — pending |
 
 Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
