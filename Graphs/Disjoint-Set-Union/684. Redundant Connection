@@ -1,3 +1,5 @@
+// First solution is using union by size
+
 class MyDSU {
     // define your DSU
      int parent[];
@@ -62,6 +64,78 @@ class Solution {
 
             // Otherwise, perform union
             dsu.unionSet(u, v);
+
+        }
+
+        return new int[0];
+    }
+}
+
+
+
+// ==================================================================================================================
+
+
+// Second solution is using union by rank 
+
+class MyDSU {
+    // define your DSU by union of rank
+     int parent[];
+     int rank[];
+
+    public MyDSU(int n) {
+        // code here
+        parent = new int[n];
+        rank = new int[n];
+        
+        for(int i = 0; i<n; i++) {
+            parent[i] = i;
+            rank[i] = 0;
+        }
+        
+    }
+
+    public int find(int x) {
+        // code here
+        if(parent[x] == x) return x;
+        
+        return parent[x] = find(parent[x]); // path compression
+    }
+
+        
+    public boolean unionSet(int x, int y) {
+        // code here
+        int pu = find(x);
+        int pv = find(y);
+        
+        if(pu == pv) return false;
+
+        if(rank[pu] > rank[pv]) {
+            parent[pv] = pu;
+        } else if(rank[pu] < rank[pv]) {
+            parent[pu] = pv;
+        } else if(rank[pu] == rank[pv]) {
+            parent[pv] = pu;
+            rank[pu]++;
+        }
+
+        return true;
+    }
+};
+
+class Solution {
+    public int[] findRedundantConnection(int[][] edges) {
+        int n = edges.length;
+        MyDSU dsu = new MyDSU(n + 1);
+
+        for (int[] edge : edges) {
+            int u = edge[0];
+            int v = edge[1];
+
+            
+            if(!dsu.unionSet(u, v)) {
+                return edge;
+            }
 
         }
 
