@@ -1,36 +1,43 @@
-# Greedy
+# Greedy choices
 
-## Recognize
-Local choices with a provable global invariant.
+[Home](../README.md) · [Tracker](../TRACKER.md) · [How to revise](../REVISION.md)
 
-## Recall the invariant
-Sort or select locally only when exchange argument supports it.
+**Can I justify a choice that keeps every useful future option open?**
 
-## Dry run
-Choose earliest finishing compatible interval to maximize count.
+## First idea
 
-## Java recall template (reference, not a submitted solution)
-Fragments assume appropriate imports, variables and surrounding class; write from memory before viewing.
+In Jump Game, remember the farthest reachable index. Every position up to it is reachable because shorter jumps are allowed.
+
+**Walk through it**
+
+For `[3,2,1,0,4]`, the farthest index stays 3. Index 4 is unreachable.
+
+**Check yourself**
+
+Explain why a discarded option cannot improve the result. Jump Game runs in O(n) time with O(1) extra space.
+
+<details>
+<summary>Java hint · open after your attempt</summary>
+
+This snippet assumes the surrounding method and imports.
 
 ```java
-// Pending: interval scheduling, jump reachability
+int farthest = 0;
+for (int i = 0; i < nums.length; i++) {
+    if (i > farthest) return false;
+    farthest = Math.max(farthest, i + nums[i]);
+}
+return true;
 ```
 
-## Common mistakes / interview notes
-LC402 greedy stack already practiced; see Stack.
+</details>
 
-## Original committed solutions
-No original source committed in this folder yet.
+## Practice next
 
-## Practice tracker
-| Problem | Status |
-|---|---|
+- [55. Jump Game](https://leetcode.com/problems/jump-game/)
+- [45. Jump Game II](https://leetcode.com/problems/jump-game-ii/)
+- [435. Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/)
+- [763. Partition Labels](https://leetcode.com/problems/partition-labels/)
+- [134. Gas Station](https://leetcode.com/problems/gas-station/)
 
-
-| [LC 55](https://leetcode.com/problemset/?search=55) | Target — pending |
-| [LC 45](https://leetcode.com/problemset/?search=45) | Target — pending |
-| [LC 435](https://leetcode.com/problemset/?search=435) | Target — pending |
-| [LC 763](https://leetcode.com/problemset/?search=763) | Target — pending |
-| [LC 134](https://leetcode.com/problemset/?search=134) | Target — pending |
-
-Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
+[Log one mistake and your next review](../TRACKER.md) · [Save a solution](../REVISION.md#save-a-solution)

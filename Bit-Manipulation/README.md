@@ -1,36 +1,40 @@
 # Bit manipulation
 
-## Recognize
-XOR cancellation, masks, bit counts.
+[Home](../README.md) · [Tracker](../TRACKER.md) · [How to revise](../REVISION.md)
 
-## Recall the invariant
-Use bit identities and explain signed shifts.
+**Which bits cancel or change independently?**
 
-## Dry run
-[2,1,2] -> 1 by XOR cancellation.
+## First idea
 
-## Java recall template (reference, not a submitted solution)
-Fragments assume appropriate imports, variables and surrounding class; write from memory before viewing.
+XOR with the same number twice restores the original value. Use a mask to inspect a single bit.
+
+**Walk through it**
+
+In `[4,1,2,1,2]`, both pairs cancel under XOR and 4 remains.
+
+**Check yourself**
+
+Check how often each number appears. For Java unsigned right shifts use `>>>`. A single XOR pass costs O(n) time and O(1) space.
+
+<details>
+<summary>Java hint · open after your attempt</summary>
+
+This snippet assumes the surrounding method and imports.
 
 ```java
-int x=0;for(int v:a)x^=v;
+int unique = 0;
+for (int x : nums) unique ^= x;
+return unique;
 ```
 
-## Common mistakes / interview notes
-Pending.
+</details>
 
-## Original committed solutions
-No original source committed in this folder yet.
+## Practice next
 
-## Practice tracker
-| Problem | Status |
-|---|---|
+- [136. Single Number](https://leetcode.com/problems/single-number/)
+- [191. Number of 1 Bits](https://leetcode.com/problems/number-of-1-bits/)
+- [338. Counting Bits](https://leetcode.com/problems/counting-bits/)
+- [268. Missing Number](https://leetcode.com/problems/missing-number/)
+- [190. Reverse Bits](https://leetcode.com/problems/reverse-bits/)
 
-
-| [LC 136](https://leetcode.com/problemset/?search=136) | Target — pending |
-| [LC 191](https://leetcode.com/problemset/?search=191) | Target — pending |
-| [LC 338](https://leetcode.com/problemset/?search=338) | Target — pending |
-| [LC 268](https://leetcode.com/problemset/?search=268) | Target — pending |
-| [LC 190](https://leetcode.com/problemset/?search=190) | Target — pending |
-
-Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
+[Log one mistake and your next review](../TRACKER.md) · [Save a solution](../REVISION.md#save-a-solution)

@@ -1,34 +1,74 @@
-# Minimum spanning tree
+# Minimum spanning tree (MST)
 
-## Recognize
-Connect all vertices at minimum total edge cost.
+[All graphs](../README.md) · [Home](../../README.md) · [Tracker](../../TRACKER.md) · [How to revise](../../REVISION.md)
 
-## Recall the invariant
-Kruskal sorts edges and accepts successful DSU unions; Prim grows tree using cheapest crossing edge.
+**How cheaply can I connect every vertex of an undirected graph?**
 
-## Dry run
-Triangle weights 1,2,5: accept 1 and 2; reject 5 as cycle.
+Try this graph first. The numbers in brackets are vertices. The other numbers are edge costs.
 
-## Java recall template (reference, not a submitted solution)
-Fragments assume appropriate imports, variables and surrounding class; write from memory before viewing.
-
-```java
-// Kruskal reference outline
-Arrays.sort(edges,Comparator.comparingInt(e->e[2]));
-for(int[] e:edges)if(dsu.unionSet(e[0],e[1])){cost+=e[2];used++;}
+```text
+[0] ----1---- [1]
+ |  \          |
+ 4    3        2
+ |      \      |
+[2] ----5---- [3]
 ```
 
-## Common mistakes / interview notes
-Kruskal: increment the selected-edge count only after a successful union; stop at V - 1. A disconnected graph has a spanning forest. Prim is next.
+## Try from memory
 
-## Original committed solutions
-- [GFG. Kruskal's MST — Union by Rank](GFG.%20Kruskals%20MST.java) — your implementation with path compression and early termination.
+Choose a problem and answer aloud before opening the file.
 
-## Practice tracker
-| Problem | Status |
-|---|---|
-| [GFG Kruskal's MST](GFG.%20Kruskals%20MST.java) | Code committed |
-| [LC 1584](https://leetcode.com/problemset/?search=1584) | Target — pending |
-| [LC 1135](https://leetcode.com/problemset/?search=1135) | Target — pending |
+| Problem | Recall question | File |
+|---|---|---|
+| Kruskal’s MST | Why must the weight and count change together only after a successful union? | [Code](GFG.%20Kruskals%20MST.java) |
 
-Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
+<details>
+<summary>Check your answers by problem</summary>
+
+- **Kruskal’s MST** — Only an edge connecting distinct components belongs in the tree. Charge it once and increase the accepted count once.
+
+</details>
+
+<details>
+<summary>Reveal the idea, dry run and common mistake</summary>
+
+Kruskal sorts all edges by weight. Use [DSU](../Disjoint-Set-Union/README.md) to accept an edge only when it joins two groups. For a connected graph stop at V − 1 accepted edges.
+
+**Walk through it**
+
+Use the four-node example from practice. Accept 0–1 (1) and 1–3 (2). Skip 0–3 (3) because a path already exists. Accept 0–2 (4). Three edges, total 7. There is no need to examine 2–3 (5).
+
+**Check yourself**
+
+Increment `count` only after a successful union. If fewer than V − 1 edges are accepted, the saved code returns a forest weight. Ask how to report disconnected inputs. For connected graphs sorting dominates at O(E log E). Allow O(V + E) extra space including Java’s comparator sort.
+
+</details>
+
+<details>
+<summary>Java hint · open after your attempt</summary>
+
+This snippet assumes the surrounding method and imports.
+
+```java
+Arrays.sort(edges, (a, b) -> Integer.compare(a[2], b[2]));
+int total = 0, count = 0;
+for (int[] edge : edges) {
+    if (!dsu.unionSet(edge[0], edge[1])) continue;
+    total += edge[2];
+    if (++count == V - 1) break;
+}
+return total;
+```
+
+</details>
+
+## Next up · Prim’s algorithm
+
+Start at 0 on the same graph. Keep candidate edges in a min-heap. Each time you add a new vertex, pay only for its incoming edge and offer its edges to unvisited neighbours. Skip already visited destinations when polling. Can you match Kruskal’s total? Compare this heap key with [Dijkstra’s total distance](../Dijkstra/README.md).
+
+## Practice next
+
+- [1584. Min Cost to Connect All Points](https://leetcode.com/problems/min-cost-to-connect-all-points/)
+- [1135. Connecting Cities With Minimum Cost](https://leetcode.com/problems/connecting-cities-with-minimum-cost/) · may require Premium
+
+[Log one mistake and your next review](../../TRACKER.md) · [Save a solution](../../REVISION.md#save-a-solution)

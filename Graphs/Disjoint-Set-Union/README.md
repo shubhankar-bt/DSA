@@ -1,41 +1,71 @@
-# Disjoint set union
+# Disjoint set union (DSU)
 
-## Recognize
-Dynamic connectivity, redundant edges, merging groups.
+[All graphs](../README.md) · [Home](../../README.md) · [Tracker](../../TRACKER.md) · [How to revise](../../REVISION.md)
 
-## Recall the invariant
-Find roots; attach smaller component to larger; same root means already connected.
+**Do these two items already belong to the same group?**
 
-## Dry run
-Accounts Merge: email->first index, union repeated emails, root->unique emails, sort then prepend name.
+## Try from memory
 
-## Java recall template (reference, not a submitted solution)
-Fragments assume appropriate imports, variables and surrounding class; write from memory before viewing.
+Choose a problem and answer aloud before opening the file.
+
+| Problem | Recall question | File |
+|---|---|---|
+| Design Disjoint Set | The problem fixes the representative. Which root must become the parent? | [Code](GFG%20%3A%20Design%20Disjoint%20Set) |
+| [684. Redundant Connection](https://leetcode.com/problems/redundant-connection/) | Both variants are saved. Run one at a time. What does a failed union prove? | [Code](684.%20Redundant%20Connection) |
+| [721. Accounts Merge](https://leetcode.com/problems/accounts-merge/) | Why group emails by the final root instead of their first owner? | [Code](721.%20Accounts%20Merge) |
+| [1319. Number of Operations to Make Network Connected](https://leetcode.com/problems/number-of-operations-to-make-network-connected/) | When does the component count decrease? How many cables do c groups require? | [Code](1319.%20Number%20of%20Operations%20to%20Make%20Network%20Connected) |
+
+<details>
+<summary>Check your answers by problem</summary>
+
+- **Design Disjoint Set** — For this specific GFG version attach the first root to the second root to preserve the required representative.
+- **LC 684** — The endpoints are already connected, so the new edge closes a cycle.
+- **LC 721** — Later unions can change a representative. Find the final root of each email’s owner, group, sort and prepend the name.
+- **LC 1319** — Only a successful merge reduces components. Connecting c components requires c − 1 spare cables.
+
+</details>
+
+<details>
+<summary>Reveal the idea, dry run and common mistake</summary>
+
+Use `find` on both endpoints. Equal roots mean the union changes nothing. Otherwise join the roots. With size, add sizes. With rank, increment the winning rank only on a tie.
+
+**Walk through it**
+
+LC 721 with account 0 holding `[a,b]`, account 1 holding `[b,c]` and account 2 holding `[c,d]`. Shared b joins 0 and 1. Shared c joins 1 and 2. Call `find` on each email’s saved owner after all unions to collect `[a,b,c,d]`.
+
+**Check yourself**
+
+Path compression shortens paths. Rank remains an upper bound on height. With rank or size plus compression, operations cost amortized O(α(n)) after O(n) initialization, using O(n) space. LC 721 also needs email grouping and sorting.
+
+</details>
+
+<details>
+<summary>Java hint · open after your attempt</summary>
+
+This snippet assumes the surrounding method and imports.
 
 ```java
-int find(int x){return parent[x]==x?x:(parent[x]=find(parent[x]));}
-boolean union(int u,int v){int a=find(u),b=find(v);if(a==b)return false;if(size[a]<size[b]){int t=a;a=b;b=t;}parent[b]=a;size[a]+=size[b];return true;}
+// Union by rank, after finding roots pu and pv
+if (pu == pv) return false;
+if (rank[pu] < rank[pv]) {
+    parent[pu] = pv;
+} else {
+    parent[pv] = pu;
+    if (rank[pu] == rank[pv]) rank[pu]++;
+}
+return true;
 ```
 
-## Common mistakes / interview notes
-GFG representative-specific union must attach x root to y root. Standard size+compression amortized O(alpha(n)). Rank still pending.
+</details>
 
-## Original committed solutions
-- [1319. Number of Operations to Make Network Connected](1319.%20Number%20of%20Operations%20to%20Make%20Network%20Connected)
-- [684. Redundant Connection](684.%20Redundant%20Connection)
-- [721. Accounts Merge](721.%20Accounts%20Merge)
-- [GFG : Design Disjoint Set](GFG%20%3A%20Design%20Disjoint%20Set)
+See how [Kruskal](../Minimum-Spanning-Tree/README.md) turns a successful union into a selected edge.
 
-## Practice tracker
-| Problem | Status |
-|---|---|
-| [LC 684](https://leetcode.com/problemset/?search=684) | Original committed |
-| [LC 1319](https://leetcode.com/problemset/?search=1319) | Original committed |
-| [LC 721](https://leetcode.com/problemset/?search=721) | Original committed |
+## Practice next
 
-| [LC 947](https://leetcode.com/problemset/?search=947) | Target — pending |
-| [LC 990](https://leetcode.com/problemset/?search=990) | Target — pending |
-| [LC 1202](https://leetcode.com/problemset/?search=1202) | Target — pending |
-| [LC 827](https://leetcode.com/problemset/?search=827) | Target — pending |
+- [947. Most Stones Removed with Same Row or Column](https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/)
+- [990. Satisfiability of Equality Equations](https://leetcode.com/problems/satisfiability-of-equality-equations/)
+- [1202. Smallest String With Swaps](https://leetcode.com/problems/smallest-string-with-swaps/)
+- [827. Making A Large Island](https://leetcode.com/problems/making-a-large-island/)
 
-Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
+[Log one mistake and your next review](../../TRACKER.md) · [Save a solution](../../REVISION.md#save-a-solution)

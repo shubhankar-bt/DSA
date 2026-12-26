@@ -1,35 +1,43 @@
-# Advanced graph algorithms
+# Advanced graphs
 
-## Recognize
-Negative weights, all-pairs distances, directed cycles and strongly connected components.
+[All graphs](../README.md) · [Home](../../README.md) · [Tracker](../../TRACKER.md) · [How to revise](../../REVISION.md)
 
-## Recall the invariant
-Choose algorithm from weight constraints and graph direction.
+**Which extra condition changes the algorithm?**
 
-## Dry run
-Negative edge weights invalidate Dijkstra's greedy guarantee.
+## First idea
 
-## Java recall template (reference, not a submitted solution)
-Fragments assume appropriate imports, variables and surrounding class; write from memory before viewing.
+A stop limit adds a dimension to shortest paths. All-pairs distances on small graphs suggest Floyd–Warshall. A single edge whose removal breaks connectivity is a bridge.
+
+**Walk through it**
+
+For at most one stop you can use two edges. A cheaper path with three edges is invalid. Use the previous round’s distances to update the next round, so each round adds at most one edge.
+
+**Check yourself**
+
+Start with bounded Bellman–Ford, then all-pairs paths, bridges and strongly connected components. For LC 332 each ticket must be used exactly once, an Eulerian path problem.
+
+<details>
+<summary>Java hint · open after your attempt</summary>
+
+This snippet assumes the surrounding method and imports.
 
 ```java
-// Pending: Bellman-Ford, Floyd-Warshall, SCC, bridges
+// One round for a bounded number of flights
+long[] next = dist.clone();
+for (int[] f : flights) {
+    int u = f[0], v = f[1];
+    if (dist[u] != INF) next[v] = Math.min(next[v], dist[u] + f[2]);
+}
+dist = next;
 ```
 
-## Common mistakes / interview notes
-Study after MST.
+</details>
 
-## Original committed solutions
-No original source committed in this folder yet.
+## Practice next
 
-## Practice tracker
-| Problem | Status |
-|---|---|
+- [787. Cheapest Flights Within K Stops](https://leetcode.com/problems/cheapest-flights-within-k-stops/)
+- [1334. Find the City With the Smallest Number of Neighbors at a Threshold Distance](https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/)
+- [1192. Critical Connections in a Network](https://leetcode.com/problems/critical-connections-in-a-network/)
+- [332. Reconstruct Itinerary](https://leetcode.com/problems/reconstruct-itinerary/)
 
-
-| [LC 787](https://leetcode.com/problemset/?search=787) | Target — pending |
-| [LC 1334](https://leetcode.com/problemset/?search=1334) | Target — pending |
-| [LC 1192](https://leetcode.com/problemset/?search=1192) | Target — pending |
-| [LC 332](https://leetcode.com/problemset/?search=332) | Target — pending |
-
-Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
+[Log one mistake and your next review](../../TRACKER.md) · [Save a solution](../../REVISION.md#save-a-solution)

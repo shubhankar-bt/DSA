@@ -1,37 +1,63 @@
-# Stack and monotonic stack
+# Stacks and monotonic stacks
 
-## Recognize
-Matching delimiters, next greater/smaller, greedy removal.
+[Home](../README.md) · [Tracker](../TRACKER.md) · [How to revise](../REVISION.md)
 
-## Recall the invariant
-Stack stores unresolved candidates; pop when current value resolves them.
+**What previous item is still waiting for a match?**
 
-## Dry run
-Remove K Digits: 1432219, k=3 -> 1219; remove remaining digits from end.
+## Try from memory
 
-## Java recall template (reference, not a submitted solution)
-Fragments assume appropriate imports, variables and surrounding class; write from memory before viewing.
+Choose a problem and answer aloud before opening the file. **Add code** opens a placeholder.
+
+| Problem | Recall question | File |
+|---|---|---|
+| [20. Valid Parentheses](https://leetcode.com/problems/valid-parentheses/) | What if a closing bracket appears when the stack is empty? | [Add code](20.%20Valid%20Parentheses.java) |
+| [402. Remove K Digits](https://leetcode.com/problems/remove-k-digits/) | If digits are increasing and k remains, which end loses digits? | [Add code](402.%20Remove%20K%20Digits.java) |
+
+<details>
+<summary>Check your answers by problem</summary>
+
+- **LC 20** — Reject immediately. Also reject mismatched pairs and leftover opening brackets.
+- **LC 402** — Remove remaining digits from the right. An increasing prefix should be kept as small as possible.
+
+</details>
+
+<details>
+<summary>Reveal the idea, dry run and common mistake</summary>
+
+Push unresolved items. A closing bracket needs the latest opening bracket. A smaller digit can replace earlier larger digits while removals remain.
+
+**Walk through it**
+
+LC 402 on `1432219` with k = 3. Pop 4 when 3 arrives, then 3 when 2 arrives, then the last 2 when 1 arrives. The result is `1219`.
+
+**Check yourself**
+
+For increasing digits, remove any leftover k digits from the end. Strip leading zeros and keep a single zero if empty. Each item enters and leaves at most once, O(n) time and space.
+
+</details>
+
+<details>
+<summary>Java hint · open after your attempt</summary>
+
+This snippet assumes the surrounding method and imports.
 
 ```java
-Deque<Integer> st=new ArrayDeque<>();
-for(int i=0;i<a.length;i++){
- while(!st.isEmpty() && a[st.peek()]<a[i]) {int j=st.pop(); /* resolve j */}
- st.push(i);
+// Remove K Digits, using the end of the deque as the top
+while (k > 0 && !digits.isEmpty() && digits.peekLast() > c) {
+    digits.removeLast();
+    k--;
 }
+digits.addLast(c);
 ```
 
-## Common mistakes / interview notes
-Each index pushed/popped at most once; O(n).
+</details>
 
-## Problems — open a file to revise or add code
-| Problem | Status |
-|---|---|
-| [20. Valid Parentheses](20.%20Valid%20Parentheses.java) | Practiced — code pending |
-| [402. Remove K Digits](402.%20Remove%20K%20Digits.java) | Practiced — code pending |
-| [739. Daily Temperatures](https://leetcode.com/problemset/?search=739) | Target — pending |
-| [496. Next Greater Element I](https://leetcode.com/problemset/?search=496) | Target — pending |
-| [503. Next Greater Element II](https://leetcode.com/problemset/?search=503) | Target — pending |
-| [84. Largest Rectangle in Histogram](https://leetcode.com/problemset/?search=84) | Target — pending |
-| [155. Min Stack](https://leetcode.com/problemset/?search=155) | Target — pending |
+## Practice next
 
-Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
+- [739. Daily Temperatures](https://leetcode.com/problems/daily-temperatures/)
+- [496. Next Greater Element I](https://leetcode.com/problems/next-greater-element-i/)
+- [503. Next Greater Element II](https://leetcode.com/problems/next-greater-element-ii/)
+- [84. Largest Rectangle in Histogram](https://leetcode.com/problems/largest-rectangle-in-histogram/)
+- [155. Min Stack](https://leetcode.com/problems/min-stack/)
+
+[Log one mistake and your next review](../TRACKER.md) · [Save a solution](../REVISION.md#save-a-solution)

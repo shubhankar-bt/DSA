@@ -1,32 +1,47 @@
-# Java Streams interview practice
+# Java Streams
 
-## Recognize
-Declarative transformations, grouping, reduction.
+[Home](../README.md) · [Tracker](../TRACKER.md) · [How to revise](../REVISION.md)
 
-## Recall the invariant
-Intermediate operations lazy; terminal triggers traversal.
+**What is the type after each step, and what triggers evaluation?**
 
-## Dry run
-filter even -> map square -> limit(3) stops after three matches.
+## Revisit from practice
 
-## Java recall template (reference, not a submitted solution)
-Fragments assume appropriate imports, variables and surrounding class; write from memory before viewing.
+- Flatten nested lists, keep even numbers, square them and take three. Which operation starts evaluation?
+- Find the second distinct highest value. What if every value is equal?
+- Find the first non-repeating character in `swiss`. How will you preserve insertion order?
+
+<details>
+<summary>Reveal the idea, dry run and common mistake</summary>
+
+Explain the source, each intermediate transformation and the terminal operation. With `findFirst`, return an Optional or handle absence explicitly.
+
+**Walk through it**
+
+`[5,5,3,2]` → distinct → `[5,3,2]` → descending sort → skip one → first is 3. With `[5,5]`, the second distinct value is absent.
+
+**Check yourself**
+
+For the first non-repeating character in encounter order, count in a LinkedHashMap. In `swiss`, w is the first character with count 1. `limit` is intermediate. Stateful operations like `sorted` may need the whole input before producing output.
+
+</details>
+
+<details>
+<summary>Java hint · open after your attempt</summary>
+
+This snippet assumes the surrounding method and imports.
 
 ```java
-Map<String,Long> counts=items.stream().collect(Collectors.groupingBy(Function.identity(),Collectors.counting()));
+Optional<Integer> second = nums.stream()
+    .distinct()
+    .sorted(Comparator.reverseOrder())
+    .skip(1)
+    .findFirst();
 ```
 
-## Common mistakes / interview notes
-Practiced: flatten/filter/square/limit; second highest distinct; frequency map. Next: duplicates, grouping employees, partition, reduce, collectors, parallel safety.
+</details>
 
-## Original committed solutions
-No original source committed in this folder yet.
+## Practice next
 
-## Practice tracker
-| Problem | Status |
-|---|---|
+Find duplicates, group employees by department, partition a list and reduce a total. Explain why shared mutable state is risky with parallel streams.
 
-
-
-
-Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
+[Log one mistake and your next review](../TRACKER.md) · [Save a solution](../REVISION.md#save-a-solution)

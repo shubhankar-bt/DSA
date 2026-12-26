@@ -1,38 +1,46 @@
 # Backtracking
 
-## Recognize
-Enumerate combinations, permutations, constrained choices.
+[Home](../README.md) · [Tracker](../TRACKER.md) · [How to revise](../REVISION.md)
 
-## Recall the invariant
-Choose, recurse, undo; prune invalid states.
+**Do I need to generate choices and undo each one?**
 
-## Dry run
-Subsets [1,2]: [],[1],[2],[1,2].
+## First idea
 
-## Java recall template (reference, not a submitted solution)
-Fragments assume appropriate imports, variables and surrounding class; write from memory before viewing.
+Define a partial answer. Choose one valid option, recurse and undo it before trying the next option.
+
+**Walk through it**
+
+Subsets of `[1,2]` in one DFS order are `[]`, `[1]`, `[1,2]`, `[2]`. After recording `[1,2]`, remove 2, then 1, before choosing 2 alone.
+
+**Check yourself**
+
+Save a copy of the path. Reusing the same mutable list changes earlier results. Copying all subsets takes O(n × 2ⁿ) total time.
+
+<details>
+<summary>Java hint · open after your attempt</summary>
+
+This snippet assumes the surrounding method and imports.
 
 ```java
-// choose candidate; path.add(x); dfs(...); path.remove(path.size()-1);
+// Inside a subsets helper
+result.add(new ArrayList<>(path));
+for (int i = start; i < nums.length; i++) {
+    path.add(nums[i]);
+    search(i + 1, nums, path, result);
+    path.remove(path.size() - 1);
+}
 ```
 
-## Common mistakes / interview notes
-Pending; distinguish visited from path state.
+</details>
 
-## Original committed solutions
-No original source committed in this folder yet.
+## Practice next
 
-## Practice tracker
-| Problem | Status |
-|---|---|
+- [78. Subsets](https://leetcode.com/problems/subsets/)
+- [46. Permutations](https://leetcode.com/problems/permutations/)
+- [39. Combination Sum](https://leetcode.com/problems/combination-sum/)
+- [40. Combination Sum II](https://leetcode.com/problems/combination-sum-ii/)
+- [22. Generate Parentheses](https://leetcode.com/problems/generate-parentheses/)
+- [79. Word Search](https://leetcode.com/problems/word-search/)
+- [51. N-Queens](https://leetcode.com/problems/n-queens/)
 
-
-| [LC 78](https://leetcode.com/problemset/?search=78) | Target — pending |
-| [LC 46](https://leetcode.com/problemset/?search=46) | Target — pending |
-| [LC 39](https://leetcode.com/problemset/?search=39) | Target — pending |
-| [LC 40](https://leetcode.com/problemset/?search=40) | Target — pending |
-| [LC 22](https://leetcode.com/problemset/?search=22) | Target — pending |
-| [LC 79](https://leetcode.com/problemset/?search=79) | Target — pending |
-| [LC 51](https://leetcode.com/problemset/?search=51) | Target — pending |
-
-Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
+[Log one mistake and your next review](../TRACKER.md) · [Save a solution](../REVISION.md#save-a-solution)

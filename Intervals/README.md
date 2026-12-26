@@ -1,36 +1,48 @@
 # Intervals
 
-## Recognize
-Overlap, merge, scheduling.
+[Home](../README.md) · [Tracker](../TRACKER.md) · [How to revise](../REVISION.md)
 
-## Recall the invariant
-Sort by start; maintain current merged interval.
+**Should touching intervals merge?**
 
-## Dry run
-[1,3],[2,5] -> [1,5].
+## First idea
 
-## Java recall template (reference, not a submitted solution)
-Fragments assume appropriate imports, variables and surrounding class; write from memory before viewing.
+For merging, sort by start and keep the largest end of the current group. Start a new group when a gap appears.
+
+**Walk through it**
+
+For closed intervals `[1,4]` and `[4,6]` merge into `[1,6]`. For meetings that end exactly when another starts, the room can often be reused.
+
+**Check yourself**
+
+Confirm endpoint rules. Sorting costs O(n log n). For the maximum number of compatible intervals, consider earliest finishing time.
+
+<details>
+<summary>Java hint · open after your attempt</summary>
+
+This snippet assumes the surrounding method and imports.
 
 ```java
-// if next.start <= end: end=max(end,next.end); else emit current
+// Merge closed intervals, assuming non-empty input
+Arrays.sort(a, Comparator.comparingInt(row -> row[0]));
+int start = a[0][0], end = a[0][1];
+for (int[] row : a) {
+    if (row[0] > end) {
+        result.add(new int[]{start, end});
+        start = row[0];
+    }
+    end = Math.max(end, row[1]);
+}
+result.add(new int[]{start, end});
 ```
 
-## Common mistakes / interview notes
-Pending.
+</details>
 
-## Original committed solutions
-No original source committed in this folder yet.
+## Practice next
 
-## Practice tracker
-| Problem | Status |
-|---|---|
+- [56. Merge Intervals](https://leetcode.com/problems/merge-intervals/)
+- [57. Insert Interval](https://leetcode.com/problems/insert-interval/)
+- [435. Non-overlapping Intervals](https://leetcode.com/problems/non-overlapping-intervals/)
+- [986. Interval List Intersections](https://leetcode.com/problems/interval-list-intersections/)
+- [253. Meeting Rooms II](https://leetcode.com/problems/meeting-rooms-ii/) · may require Premium
 
-
-| [LC 56](https://leetcode.com/problemset/?search=56) | Target — pending |
-| [LC 57](https://leetcode.com/problemset/?search=57) | Target — pending |
-| [LC 435](https://leetcode.com/problemset/?search=435) | Target — pending |
-| [LC 986](https://leetcode.com/problemset/?search=986) | Target — pending |
-| [LC 253](https://leetcode.com/problemset/?search=253) | Target — pending |
-
-Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
+[Log one mistake and your next review](../TRACKER.md) · [Save a solution](../REVISION.md#save-a-solution)

@@ -1,37 +1,43 @@
-# Heap / priority queue
+# Heap and priority queue
 
-## Recognize
-Top k, streaming extremes, scheduling.
+[Home](../README.md) · [Tracker](../TRACKER.md) · [How to revise](../REVISION.md)
 
-## Recall the invariant
-Maintain heap of relevant candidates; choose comparator carefully.
+**Which candidate should be easiest to remove?**
 
-## Dry run
-Top 2 of [4,1,7]: heap retains 4,7.
+## First idea
 
-## Java recall template (reference, not a submitted solution)
-Fragments assume appropriate imports, variables and surrounding class; write from memory before viewing.
+For the k largest values, keep a min-heap of size at most k. Its smallest item is the first to leave when a better value appears.
+
+**Walk through it**
+
+With `[4,1,7]` and k = 2, adding 7 forces out 1. The remaining values are 4 and 7, so `peek()` gives the second largest, 4.
+
+**Check yourself**
+
+Ask whether duplicates count. Java PriorityQueue iteration has no sorted-order guarantee. This method takes O(n log(k + 1)) time and O(k) space. Revisit [LC 347](../Arrays/Hashing-Prefix-Sum/README.md) with a frequency comparator.
+
+<details>
+<summary>Java hint · open after your attempt</summary>
+
+This snippet assumes the surrounding method and imports.
 
 ```java
-PriorityQueue<Integer> pq=new PriorityQueue<>();
-for(int x:a){pq.add(x);if(pq.size()>k)pq.poll();}
+PriorityQueue<Integer> heap = new PriorityQueue<>();
+for (int value : nums) {
+    heap.offer(value);
+    if (heap.size() > k) heap.poll();
+}
+return heap.peek();
 ```
 
-## Common mistakes / interview notes
-Top-k frequency LC347 was practiced under hashing; revisit heap variant.
+</details>
 
-## Original committed solutions
-No original source committed in this folder yet.
+## Practice next
 
-## Practice tracker
-| Problem | Status |
-|---|---|
+- [215. Kth Largest Element in an Array](https://leetcode.com/problems/kth-largest-element-in-an-array/)
+- [973. K Closest Points to Origin](https://leetcode.com/problems/k-closest-points-to-origin/)
+- [295. Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/)
+- [621. Task Scheduler](https://leetcode.com/problems/task-scheduler/)
+- [23. Merge k Sorted Lists](https://leetcode.com/problems/merge-k-sorted-lists/)
 
-
-| [LC 215](https://leetcode.com/problemset/?search=215) | Target — pending |
-| [LC 973](https://leetcode.com/problemset/?search=973) | Target — pending |
-| [LC 295](https://leetcode.com/problemset/?search=295) | Target — pending |
-| [LC 621](https://leetcode.com/problemset/?search=621) | Target — pending |
-| [LC 23](https://leetcode.com/problemset/?search=23) | Target — pending |
-
-Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
+[Log one mistake and your next review](../TRACKER.md) · [Save a solution](../REVISION.md#save-a-solution)

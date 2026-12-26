@@ -1,43 +1,50 @@
 # Dynamic programming
 
-## Recognize
-Overlapping subproblems and optimal substructure.
+[Home](../README.md) · [Tracker](../TRACKER.md) · [How to revise](../REVISION.md)
 
-## Recall the invariant
-Define state, transition, base case, evaluation order.
+**Do different choices lead to the same remaining problem?**
 
-## Dry run
-Climbing stairs: ways[i]=ways[i-1]+ways[i-2].
+## First idea
 
-## Java recall template (reference, not a submitted solution)
-Fragments assume appropriate imports, variables and surrounding class; write from memory before viewing.
+Describe one state in words. Write its base case, choices and recurrence. Cache repeated answers before trying to reduce memory.
+
+**Walk through it**
+
+House Robber on `[2,7,9]`. Best totals after each house are 2, 7 and 11. At the last house compare skipping it (7) with taking it alongside the first (9 + 2).
+
+**Check yourself**
+
+Begin with one-dimensional examples when ready. For non-negative house amounts the rolling version takes O(n) time and O(1) space.
+
+<details>
+<summary>Java hint · open after your attempt</summary>
+
+This snippet assumes the surrounding method and imports.
 
 ```java
-// Fibonacci-style reference
-int a=0,b=1;for(int i=0;i<n;i++){int c=a+b;a=b;b=c;}
+int twoBack = 0, oneBack = 0;
+for (int money : nums) {
+    int best = Math.max(oneBack, twoBack + money);
+    twoBack = oneBack;
+    oneBack = best;
+}
+return oneBack;
 ```
 
-## Common mistakes / interview notes
-Pending; start memoization then tabulation.
+</details>
 
-## Original committed solutions
-No original source committed in this folder yet.
+## Practice next
 
-## Practice tracker
-| Problem | Status |
-|---|---|
+- [70. Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)
+- [198. House Robber](https://leetcode.com/problems/house-robber/)
+- [213. House Robber II](https://leetcode.com/problems/house-robber-ii/)
+- [322. Coin Change](https://leetcode.com/problems/coin-change/)
+- [300. Longest Increasing Subsequence](https://leetcode.com/problems/longest-increasing-subsequence/)
+- [1143. Longest Common Subsequence](https://leetcode.com/problems/longest-common-subsequence/)
+- [416. Partition Equal Subset Sum](https://leetcode.com/problems/partition-equal-subset-sum/)
+- [62. Unique Paths](https://leetcode.com/problems/unique-paths/)
+- [64. Minimum Path Sum](https://leetcode.com/problems/minimum-path-sum/)
+- [72. Edit Distance](https://leetcode.com/problems/edit-distance/)
+- [139. Word Break](https://leetcode.com/problems/word-break/)
 
-
-| [LC 70](https://leetcode.com/problemset/?search=70) | Target — pending |
-| [LC 198](https://leetcode.com/problemset/?search=198) | Target — pending |
-| [LC 213](https://leetcode.com/problemset/?search=213) | Target — pending |
-| [LC 322](https://leetcode.com/problemset/?search=322) | Target — pending |
-| [LC 300](https://leetcode.com/problemset/?search=300) | Target — pending |
-| [LC 1143](https://leetcode.com/problemset/?search=1143) | Target — pending |
-| [LC 416](https://leetcode.com/problemset/?search=416) | Target — pending |
-| [LC 62](https://leetcode.com/problemset/?search=62) | Target — pending |
-| [LC 64](https://leetcode.com/problemset/?search=64) | Target — pending |
-| [LC 72](https://leetcode.com/problemset/?search=72) | Target — pending |
-| [LC 139](https://leetcode.com/problemset/?search=139) | Target — pending |
-
-Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
+[Log one mistake and your next review](../TRACKER.md) · [Save a solution](../REVISION.md#save-a-solution)

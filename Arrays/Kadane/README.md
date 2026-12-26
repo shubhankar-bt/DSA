@@ -1,30 +1,58 @@
-# Kadane
+# Kadane’s algorithm
 
-## Recognize
-Maximum contiguous subarray sum.
+[All arrays](../README.md) · [Home](../../README.md) · [Tracker](../../TRACKER.md) · [How to revise](../../REVISION.md)
 
-## Recall the invariant
-Best ending here = max(x, previous+x); global best includes all-negative arrays.
+**What is the best non-empty sum that ends at this exact index?**
 
-## Dry run
-[-3,-2,-2] -> best -2, not 0.
+## Try from memory
 
-## Java recall template (reference, not a submitted solution)
-Fragments assume appropriate imports, variables and surrounding class; write from memory before viewing.
+Choose a problem and answer aloud before opening the file. **Add code** opens a placeholder.
+
+| Problem | Recall question | File |
+|---|---|---|
+| [53. Maximum Subarray](https://leetcode.com/problems/maximum-subarray/) | What happens if every number is negative? | [Add code](53.%20Maximum%20Subarray.java) |
+
+<details>
+<summary>Check your answers by problem</summary>
+
+- **LC 53** — Keep the largest single element when all values are negative. The problem requires a non-empty answer.
+
+</details>
+
+<details>
+<summary>Reveal the idea, dry run and common mistake</summary>
+
+At each number, either start again here or extend the previous sum. Track the best value seen anywhere separately.
+
+**Walk through it**
+
+For `[-3,-2,-2]`, the best sums ending at each position are `-3, -2, -2`. The answer is -2. Initializing the global answer to zero would allow an empty subarray.
+
+**Check yourself**
+
+If both variables start at `nums[0]`, begin the loop at index 1. Ask whether an empty subarray is allowed. O(n) time and O(1) space.
+
+</details>
+
+<details>
+<summary>Java hint · open after your attempt</summary>
+
+This snippet assumes the surrounding method and imports.
 
 ```java
-int cur=a[0], best=a[0];
-for(int i=1;i<a.length;i++){cur=Math.max(a[i],cur+a[i]);best=Math.max(best,cur);}
+int ending = nums[0], best = nums[0];
+for (int i = 1; i < nums.length; i++) {
+    ending = Math.max(nums[i], ending + nums[i]);
+    best = Math.max(best, ending);
+}
+return best;
 ```
 
-## Common mistakes / interview notes
-Interview revision priority: all-negative case.
+</details>
 
-## Problems — open a file to revise or add code
-| Problem | Status |
-|---|---|
-| [53. Maximum Subarray](53.%20Maximum%20Subarray.java) | Practiced — code pending |
-| [152. Maximum Product Subarray](https://leetcode.com/problemset/?search=152) | Target — pending |
-| [918. Maximum Sum Circular Subarray](https://leetcode.com/problemset/?search=918) | Target — pending |
+## Practice next
 
-Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
+- [152. Maximum Product Subarray](https://leetcode.com/problems/maximum-product-subarray/)
+- [918. Maximum Sum Circular Subarray](https://leetcode.com/problems/maximum-sum-circular-subarray/)
+
+[Log one mistake and your next review](../../TRACKER.md) · [Save a solution](../../REVISION.md#save-a-solution)

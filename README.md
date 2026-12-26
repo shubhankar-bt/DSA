@@ -1,45 +1,34 @@
-# Shubhankar's DSA Mastery Handbook
+# Shubhankar’s Java DSA notebook
 
-Java-first interview preparation. Existing repository submissions are preserved byte-for-byte. Earlier solutions recovered from chat are labeled in their files; formatting and imports may be normalized. This is a living study guide, not a claim that every topic is mastered.
+[Today’s practice](TRACKER.md) · [How to revise and save code](REVISION.md) · [Mock interview](INTERVIEW.md)
 
-## Pattern index
-- [Two pointers](Arrays/Two-Pointers/README.md)
-- [Sliding window](Arrays/Sliding-Window/README.md)
-- [Binary search](Arrays/Binary-Search/README.md)
-- [Hashing and prefix sums](Arrays/Hashing-Prefix-Sum/README.md)
-- [Kadane](Arrays/Kadane/README.md)
-- [Stack and monotonic stack](Stack/README.md)
-- [Linked list](Linked-List/README.md)
-- [Tree DFS](Trees/DFS/README.md)
-- [Tree BFS](Trees/BFS/README.md)
-- [Graph BFS](Graphs/BFS/README.md)
-- [Graph DFS](Graphs/DFS/README.md)
-- [Kahn topological sort](Graphs/Topological-Sort/README.md)
-- [Dijkstra](Graphs/Dijkstra/README.md)
-- [Disjoint set union](Graphs/Disjoint-Set-Union/README.md)
-- [Minimum spanning tree](Graphs/Minimum-Spanning-Tree/README.md)
-- [Advanced graph algorithms](Graphs/Advanced/README.md)
-- [Heap / priority queue](Heap/README.md)
-- [Backtracking](Backtracking/README.md)
-- [Dynamic programming](Dynamic-Programming/README.md)
-- [Greedy](Greedy/README.md)
-- [Intervals](Intervals/README.md)
-- [Trie](Trie/README.md)
-- [Bit manipulation](Bit-Manipulation/README.md)
-- [Java Streams interview practice](Java-Streams/README.md)
+**Start with one question.** Pick a problem below, draw a small input and explain what stays true as the algorithm runs. Open the hint only if you get stuck. Then compare your Java with the saved file.
 
-## Start here
-- [Revision system](REVISION.md)
-- [Interview checklist](INTERVIEW.md)
-- [Practice tracker](TRACKER.md)
+## Find a pattern
 
-## Status meanings
-- **Original committed** — your existing repository code.
-- **Recovered code** — complete Java code you previously shared in chat (12 recovered files; not newly judged on LeetCode).
-- **Practiced / discussed — code pending** — numbered Java file with a TODO, ready for you to paste your own solution. A TODO is not a completed solution.
-- **Target — pending** — problem to practice later, listed in its pattern guide.
+| If the question asks for… | Open |
+|---|---|
+| Pairs, triplets or changing an array in place | [Two pointers](Arrays/Two-Pointers/README.md) |
+| A contiguous section of an array or string | [Choose a window, prefix sums or Kadane](Arrays/README.md) |
+| A sorted position or the smallest feasible answer | [Binary search](Arrays/Binary-Search/README.md) |
+| Frequencies, groups or complements | [Hashing](Arrays/Hashing-Prefix-Sum/README.md) |
+| Reversing links, merging lists or finding a cycle | [Linked lists](Linked-List/README.md) |
+| Matching brackets or the next larger value | [Stacks](Stack/README.md) |
+| Subtrees, ancestors, BSTs or levels | [Trees](Trees/README.md) |
+| Reachability, routes, dependencies or connectivity | [Graph decision guide](Graphs/README.md) |
 
-How to use: open a pattern, read the recall rule, choose a numbered problem and try coding before opening the saved solution. No extra navigation system needed.
+**Graph shortcuts** · [BFS](Graphs/BFS/README.md) · [DFS](Graphs/DFS/README.md) · [Kahn](Graphs/Topological-Sort/README.md) · [Dijkstra](Graphs/Dijkstra/README.md) · [DSU](Graphs/Disjoint-Set-Union/README.md) · [Kruskal and Prim](Graphs/Minimum-Spanning-Tree/README.md)
 
-## Current focus
-Finish DSU rank, MST (Kruskal then Prim), revise graph patterns, then arrays/stack/trees mixed recall and remaining topics. Java Streams in parallel.
+## How to read a problem row
+
+- Click a numbered title to practise on LeetCode. The question beside it is your memory check.
+- **Code** opens a saved implementation. Some older files have no extension. **Add code** opens a placeholder you can fill in. **Deferred** means parked for later.
+- **Practice next** lists suggestions. Pick one when you can explain the current pattern and handle a boundary case.
+
+A saved file can contain an earlier approach, including code recovered from practice chats. It records what you wrote. Use the [tracker](TRACKER.md) for independent attempts and review dates.
+
+## Later topics
+
+[Heap](Heap/README.md) · [Intervals](Intervals/README.md) · [Greedy](Greedy/README.md) · [Backtracking](Backtracking/README.md) · [Trie](Trie/README.md) · [Bit manipulation](Bit-Manipulation/README.md) · [Advanced graphs](Graphs/Advanced/README.md) · [Dynamic programming](Dynamic-Programming/README.md)
+
+[Java Streams interview practice](Java-Streams/README.md)

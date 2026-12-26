@@ -1,39 +1,68 @@
 # Sliding window
 
-## Recognize
-Contiguous substring/subarray with fixed length or a condition that can be maintained while moving boundaries.
+[All arrays](../README.md) · [Home](../../README.md) · [Tracker](../../TRACKER.md) · [How to revise](../../REVISION.md)
 
-## Recall the invariant
-Expand right; update state; shrink left until valid; record answer at the correct moment.
+**When should I shrink, and when should I record the answer?**
 
-## Dry run
-abcabcbb: window abc; next a forces removal of first a; max length 3.
+## Try from memory
 
-## Java recall template (reference, not a submitted solution)
-Fragments assume appropriate imports, variables and surrounding class; write from memory before viewing.
+Choose a problem and answer aloud before opening the file. **Add code** opens a placeholder.
+
+| Problem | Recall question | File |
+|---|---|---|
+| [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/) | Why can one duplicate require moving left several times? | [Add code](3.%20Longest%20Substring%20Without%20Repeating%20Characters.java) |
+| [76. Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/) | When does removing a character actually break coverage? | [Add code](76.%20Minimum%20Window%20Substring.java) |
+| [424. Longest Repeating Character Replacement](https://leetcode.com/problems/longest-repeating-character-replacement/) | How many replacements does the most frequent character save? | [Add code](424.%20Longest%20Repeating%20Character%20Replacement.java) |
+| [567. Permutation in String](https://leetcode.com/problems/permutation-in-string/) | Why compare frequency arrays only at exactly the target length? | [Code](567.%20Permutation%20in%20String.java) |
+| [643. Maximum Average Subarray I](https://leetcode.com/problems/maximum-average-subarray-i/) | Which element leaves as the next enters? | [Add code](643.%20Maximum%20Average%20Subarray%20I.java) |
+
+<details>
+<summary>Check your answers by problem</summary>
+
+- **LC 3** — In `abba` the second b requires removing a and then the old b. Shrink until the duplicate is gone.
+- **LC 76** — After decrementing, a required count has fallen below its target. Only then reduce `formed`.
+- **LC 424** — Keep the most common character. Replacements needed = window length minus its highest frequency.
+- **LC 567** — A permutation has exactly the target length and exactly its character frequencies.
+- **LC 643** — After adding index r, remove index `r - k` when r reaches k. Divide the best sum by a double.
+
+</details>
+
+<details>
+<summary>Reveal the idea, dry run and common mistake</summary>
+
+Fixed size → evaluate at exactly k. Longest valid → shrink while invalid, then measure. Shortest covering → measure while valid, then shrink again.
+
+**Walk through it**
+
+LC 76 with target `AAB` and window `AAAB`. Removing one A leaves two, so the requirement still holds. Removing another leaves one, so `formed` drops by one.
+
+**Check yourself**
+
+`formed` counts distinct requirements satisfied. Compare it with the number of distinct target characters. Each pointer advances at most n times. For ordinary signed subarray sums see [prefix sums](../Hashing-Prefix-Sum/README.md).
+
+</details>
+
+<details>
+<summary>Java hint · open after your attempt</summary>
+
+This snippet assumes the surrounding method and imports.
 
 ```java
-for (int r=0,l=0; r<a.length; r++) {
-    // add a[r]
-    while (invalid()) { /* remove a[l++] */ }
-    // update answer
+// LC 76, inside the loop that shrinks a valid window
+char c = s.charAt(left++);
+window[c]--;
+if (target[c] > 0 && window[c] < target[c]) {
+    formed--;
 }
 ```
 
-## Common mistakes / interview notes
-Minimum window records while valid; negative sums can invalidate ordinary sum-window logic.
+</details>
 
-## Problems — open a file to revise or add code
-| Problem | Status |
-|---|---|
-| [643. Maximum Average Subarray I](643.%20Maximum%20Average%20Subarray%20I.java) | Practiced — code pending |
-| [3. Longest Substring Without Repeating Characters](3.%20Longest%20Substring%20Without%20Repeating%20Characters.java) | Practiced — code pending |
-| [424. Longest Repeating Character Replacement](424.%20Longest%20Repeating%20Character%20Replacement.java) | Practiced — code pending |
-| [567. Permutation in String](567.%20Permutation%20in%20String.java) | Recovered code |
-| [76. Minimum Window Substring](76.%20Minimum%20Window%20Substring.java) | Discussed — code pending |
-| [209. Minimum Size Subarray Sum](https://leetcode.com/problemset/?search=209) | Target — pending |
-| [1004. Max Consecutive Ones III](https://leetcode.com/problemset/?search=1004) | Target — pending |
-| [438. Find All Anagrams in a String](https://leetcode.com/problemset/?search=438) | Target — pending |
-| [239. Sliding Window Maximum](https://leetcode.com/problemset/?search=239) | Target — pending |
+## Practice next
 
-Recall drill: explain the invariant, dry-run an edge case, code without notes, then compare. Record time and next review in the root tracker.
+- [209. Minimum Size Subarray Sum](https://leetcode.com/problems/minimum-size-subarray-sum/)
+- [1004. Max Consecutive Ones III](https://leetcode.com/problems/max-consecutive-ones-iii/)
+- [438. Find All Anagrams in a String](https://leetcode.com/problems/find-all-anagrams-in-a-string/)
+- [239. Sliding Window Maximum](https://leetcode.com/problems/sliding-window-maximum/)
+
+[Log one mistake and your next review](../../TRACKER.md) · [Save a solution](../../REVISION.md#save-a-solution)
