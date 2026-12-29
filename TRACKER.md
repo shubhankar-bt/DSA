@@ -8,13 +8,13 @@
 
 - [x] Practised union by size and rank in [LC 684](Graphs/Disjoint-Set-Union/README.md).
 - [x] Wrote [Kruskal’s MST](Graphs/Minimum-Spanning-Tree/README.md) with a counter for accepted edges.
-- [ ] **Next session** — redraw Kruskal’s four-node example without looking. Try [Prim](Graphs/Minimum-Spanning-Tree/README.md) on the same graph. Explain the heap key and verify the same total.
+- [x] Wrote [Prim’s MST](Graphs/Minimum-Spanning-Tree/GFG.%20Prims%20MST.java) and traced the four-node graph.
+- [ ] **Next session** — explain why Prim’s heap can hold more than V entries, then try [LC 1584](https://leetcode.com/problems/min-cost-to-connect-all-points/).
 - [ ] Redo [LC 721 Accounts Merge](Graphs/Disjoint-Set-Union/README.md). Draw both maps before coding.
 - [ ] Repeat [LC 994 Rotting Oranges](Graphs/BFS/README.md) and [LC 547 Provinces](Graphs/DFS/README.md). Explain how you count minutes versus groups.
 - [ ] Rebuild a path with [Dijkstra](Graphs/Dijkstra/README.md). Explain when an old heap entry can be ignored.
 - [ ] Run a 35-minute [mock interview](INTERVIEW.md) using [LC 53](https://leetcode.com/problems/maximum-subarray/) or [LC 189](https://leetcode.com/problems/rotate-array/).
 - [ ] Recode [LC 206](Linked-List/README.md) and [LC 236](Trees/DFS/README.md). Explain what each method returns.
-- [ ] Try a new MST application, [LC 1584](https://leetcode.com/problems/min-cost-to-connect-all-points/), without the template.
 
 ## Review list
 
@@ -22,7 +22,8 @@ Keep one row per problem you want to revisit. Update the same row each time. Rem
 
 | Problem | Last attempt | Result | One thing to remember | Next review |
 |---|---|---|---|---|
-| Kruskal | 2026-12-26 | Code saved | Increment count only on a successful union | 2026-12-27 |
+| Kruskal | 2026-12-29 | Reviewed | Count accepted edges, stop at V − 1 | 2027-01-01 |
+| Prim | 2026-12-29 | Hint | Mark on poll. Explain the heap cost. | 2026-12-30 |
 
 Copy this row under the table when needed. Replace the example fields.
 

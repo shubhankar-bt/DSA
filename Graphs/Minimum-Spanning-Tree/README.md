@@ -21,6 +21,7 @@ Choose a problem and answer aloud before opening the file.
 | Problem | Recall question | File |
 |---|---|---|
 | Kruskal’s MST | Why must the weight and count change together only after a successful union? | [Code](GFG.%20Kruskals%20MST.java) |
+| Prim’s MST | Why can node 3 appear twice in the heap? When do you pay for it? | [Code](GFG.%20Prims%20MST.java) |
 
 <details>
 <summary>Check your answers by problem</summary>
@@ -30,7 +31,7 @@ Choose a problem and answer aloud before opening the file.
 </details>
 
 <details>
-<summary>Reveal the idea, dry run and common mistake</summary>
+<summary>Kruskal · dry run and common mistake</summary>
 
 Kruskal sorts all edges by weight. Use [DSU](../Disjoint-Set-Union/README.md) to accept an edge only when it joins two groups. For a connected graph stop at V − 1 accepted edges.
 
@@ -45,7 +46,7 @@ Increment `count` only after a successful union. If fewer than V − 1 edges are
 </details>
 
 <details>
-<summary>Java hint · open after your attempt</summary>
+<summary>Kruskal Java hint · open after your attempt</summary>
 
 This snippet assumes the surrounding method and imports.
 
@@ -62,9 +63,41 @@ return total;
 
 </details>
 
-## Next up · Prim’s algorithm
+<details>
+<summary>Prim · dry run and the two visited checks</summary>
 
-Start at 0 on the same graph. Keep candidate edges in a min-heap. Each time you add a new vertex, pay only for its incoming edge and offer its edges to unvisited neighbours. Skip already visited destinations when polling. Can you match Kruskal’s total? Compare this heap key with [Dijkstra’s total distance](../Dijkstra/README.md).
+Grow one tree. Choose the cheapest edge from any vertex in the tree to a vertex outside it. The adjacency list stores `[neighbour, weight]`. The heap stores `(weight, node)`.
+
+| Poll | Decision | Total |
+|---|---|---|
+| (0, 0) | Start at 0 for free | 0 |
+| (1, 1) | Take 0–1 | 1 |
+| (2, 3) | Take 1–3 | 3 |
+| (3, 3) | Skip, 3 already joined | 3 |
+| (4, 2) | Take 0–2 | 7 |
+| (5, 2) | Skip, 2 already joined | 7 |
+
+**On insertion**, checking the neighbour avoids unnecessary entries. Both routes to 3 were offered while it was unvisited.
+
+**On polling**, skip visited nodes before adding the weight. This prevents double counting. Leave even vertex 0 unmarked until its first poll.
+
+The supplied code assumes a non-empty connected graph. On disconnected input it covers only the component containing 0.
+
+</details>
+
+<details>
+<summary>Prim · why does the heap add a logarithmic factor?</summary>
+
+For a heap of size H, peek costs O(1). Poll and offer take O(log H) heap work, with array growth amortized for offer.
+
+- Each accepted vertex has its adjacency list scanned once. Total scan time is O(V + E).
+- Different edges can target the same vertex. Up to O(E) candidates can be offered and polled, each costing at most O(log(E + 1)) amortized.
+- **Time** is O(V + E log(E + 1)), usually written O(E log V) for connected simple graphs.
+- **Extra space** is O(V + E) for the visited array and heap, excluding the input graph.
+
+If reaching u cost 7 and edge u–v costs 2, [Dijkstra](../Dijkstra/README.md) considers distance 9. Prim offers edge cost 2.
+
+</details>
 
 ## Practice next
 
