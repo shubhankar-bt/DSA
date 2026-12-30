@@ -1,6 +1,6 @@
-=> First prepare the edge list with source, dest, weight from the point table
-=> sort
-=> apply krushkal
+// => First prepare the edge list with source, dest, weight from the point table
+// => sort
+// => apply krushkal
 
 class DSU {
     int parent[];
