@@ -82,7 +82,7 @@ class Solution {
                 count++;
             }
 
-            if(count == edges.size() - 1) {
+            if(count == points.length - 1) {
                 return total;
             }
         }
